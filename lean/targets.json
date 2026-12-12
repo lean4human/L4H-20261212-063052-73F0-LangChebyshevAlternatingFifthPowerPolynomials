@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-063052-73F0-LangChebyshevAlternatingFifthPowerPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in the fraction field of $\\mathbb Z[x]$, with $x$ an indeterminate. For a positive integer $n$, use the signed Chebyshev endpoint and alternating fifth-power quotient below.\n\n$$\n\\begin{aligned}\nz_n(x)&=(-1)^n S_{2n}(x), & p_n(x)&=\\frac{1-z_n(x)}{x^2},\\\\\nR_n(x)&=\\frac{(x^2-3)(x^4-5x^2+5)}{p_n(x)^2}\n\\sum_{k=0}^n (-1)^k\\left(\\frac{S_{2k-1}(x)}{x}\\right)^5 .\n\\end{aligned}\n$$\n\nFor every $n\\ge 1$, is $p_n(x)\\ne 0$, and do there exist $H,h\\in\\mathbb Z[y]$, both of degree exactly $3n$, such that $h(-1)=-14$ and the following identities hold under $y=x^2$?\n\n$$\n\\begin{aligned}\nH(x^2)&=R_n(x),\\\\\nh(x^2)&=R_n(x)+3z_n(x)-8z_n(x)^2-4z_n(x)^3 .\n\\end{aligned}\n$$",
+          "title": "Lang’s conjectures on alternating fifth powers of Chebyshev polynomials",
+          "value": "Determines the integer polynomial quotients, their exact degrees, and the evaluation that recovers the Fibonacci specialization."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb Z[x]$ 的分式域中取不定元 $x$。对正整数 $n$，定义带符号的切比雪夫端点和五次幂交错和的商。\n\n$$\n\\begin{aligned}\nz_n(x)&=(-1)^n S_{2n}(x), & p_n(x)&=\\frac{1-z_n(x)}{x^2},\\\\\nR_n(x)&=\\frac{(x^2-3)(x^4-5x^2+5)}{p_n(x)^2}\n\\sum_{k=0}^n (-1)^k\\left(\\frac{S_{2k-1}(x)}{x}\\right)^5 .\n\\end{aligned}\n$$\n\n对每个 $n\\ge 1$，是否都有 $p_n(x)\\ne 0$，并且存在 $H,h\\in\\mathbb Z[y]$，两者次数都恰为 $3n$，满足 $h(-1)=-14$，且在代入 $y=x^2$ 后满足以下恒等式？\n\n$$\n\\begin{aligned}\nH(x^2)&=R_n(x),\\\\\nh(x^2)&=R_n(x)+3z_n(x)-8z_n(x)^2-4z_n(x)^3 .\n\\end{aligned}\n$$",
+          "title": "兰格关于切比雪夫多项式五次幂交错和的猜想",
+          "value": "确定两个整数系数多项式及其次数，并给出导出斐波那契专门化的定点值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Wolfdieter Lang"
+        ],
+        "locator": "A220671, the defining fifth-power comment and the comment pointing to the companion array. A220672, the defining and evaluation comments and the closing conjecture in the formula field.",
+        "path": "README.md",
+        "prior_credit": "Wolfdieter Lang posed the polynomial conjectures and linked the evaluation to the original Fibonacci conjecture of Melham. Trureturing proved the joint polynomial statement at the fixed declaration cited below.",
+        "revision": "760d7de7b67c8cfdad79affc225f4cc99aa7e00c",
+        "sha256": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c"
+      },
+      "state": "preparing",
+      "target_digest": "2d18dd4d7bcf0ba63b224c62956d620f30db8f83bb61df9b6a55aba7c2880bad"
+    }
+  }
 }
