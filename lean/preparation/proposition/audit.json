@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first positive index the normalized divisor is the constant one. At index zero the source instead assigns an array row separately.",
+      "clause": "normalization-and-domain",
+      "conclusion": "The common signed endpoint and normalized divisor are exactly those used in the two quotient identities and the nonvanishing conclusion.",
+      "definitions": "The image of the polynomial indeterminate lies in the fraction field. The signed Chebyshev endpoint and the normalized divisor match the manuscript definitions.",
+      "dependencies": "The algebra map into the fraction field supplies the interpretation of the indeterminate and all embedded Chebyshev polynomials.",
+      "hypotheses": "The indeterminate is taken in the fraction field of the integer polynomial ring, and the sole index premise is strict positivity.",
+      "nonvacuity": "The first positive index supplies an instance of the premise, and treating the variable as an indeterminate preserves the polynomial content of the identities.",
+      "quantifiers": "A single natural index ranges universally over the positive integers, as in the defining comment of A220671.",
+      "scope_and_credit": "This normalization comes from Wolfdieter Lang’s defining fifth-power comment in A220671 and is reiterated in A220672.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial term vanishes by the negative-one Chebyshev index. The term at the upper index remains in the sum.",
+      "clause": "alternating-fifth-power-quotient",
+      "conclusion": "Multiplying the alternating sum by the normalization factors and dividing by the square of the divisor gives exactly the defining quotient.",
+      "definitions": "The two displayed factors and the implicit unit are the three first-kind factors. The signed summand raises the odd-indexed second-kind polynomial divided by the indeterminate to the fifth power.",
+      "dependencies": "The reduction of the first-kind product is recorded in the fixed Blueprint. The finite range and the integer cast preserve both endpoint indices.",
+      "hypotheses": "The sum has exponent five and uses the same signed endpoint divisor, whose nonvanishing is asserted as a conclusion of the target.",
+      "nonvacuity": "At the first positive index the last term survives, so the quotient includes a genuine alternating fifth-power contribution.",
+      "quantifiers": "There is one finite sum at every positive index, with the summation index running from zero through the given index inclusive.",
+      "scope_and_credit": "The product definition appears in Lang’s comment in A220671, and its expanded factors are printed explicitly in A220672.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The divisor is one at the first positive index. The excluded zeroth index has endpoint one and divisor zero.",
+      "clause": "divisor-nonzero",
+      "conclusion": "The normalized divisor is nonzero in the fraction field, so taking its square as a denominator is legitimate.",
+      "definitions": "The relevant divisor is the signed endpoint subtracted from one and divided by the square of the indeterminate.",
+      "dependencies": "The fixed Blueprint records that the normalized divisor has degree one less than the positive index.",
+      "hypotheses": "Strict positivity of the index supplies the range in which the defining quotient is asserted in the two source entries.",
+      "nonvacuity": "The nonvanishing conjunct excludes a spurious quotient value arising from totalized division in the fraction field.",
+      "quantifiers": "For each positive index, the target requires nonvanishing of the divisor before the existential polynomial conclusions.",
+      "scope_and_credit": "The conjunct makes explicit the condition implicit in the quotient written by Lang and formalized in the prior Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separately assigned zeroth row is outside this conclusion. The first positive row in A220671 has four entries with nonzero highest coefficient.",
+      "clause": "integer-polynomial-H",
+      "conclusion": "The first witness has integer coefficients and degree exactly three times the index, and its substituted value equals the defining quotient.",
+      "definitions": "The first witness is interpreted in the square variable, and its composition with the square is embedded in the fraction field.",
+      "dependencies": "Integer polynomial composition implements square substitution, and the fraction-field embedding preserves polynomial equalities.",
+      "hypotheses": "The setting and normalization are the common fraction field, signed Chebyshev endpoint, alternating fifth powers, and positive index.",
+      "nonvacuity": "The positive degree excludes the zero polynomial, and equality after injective substitution fixes the witness rather than leaving it arbitrary.",
+      "quantifiers": "Every positive index must admit an integer polynomial witness for the defining quotient, with an exact prescribed degree.",
+      "scope_and_credit": "A220671 explicitly conjectures the integer polynomial and exact degree. The witness matches Lang’s defining quotient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive row in A220672 has a nonzero cubic coefficient, while its constant zeroth row is assigned separately.",
+      "clause": "integer-polynomial-h",
+      "conclusion": "The companion has integer coefficients and degree exactly three times the index, and square substitution yields the corrected quotient.",
+      "definitions": "Solving the source relation for the companion adds three times the endpoint and subtracts eight times its square and four times its cube.",
+      "dependencies": "The algebra map and composition with the square implement the equality in the manuscript, while natural degree measures the witness before substitution.",
+      "hypotheses": "The correction uses the same signed endpoint and quotient as the first polynomial, with the given index still strictly positive.",
+      "nonvacuity": "The degree is positive and the fraction-field identity fixes the companion at the chosen index, including all coefficients.",
+      "quantifiers": "For each positive index the same existential statement supplies a second integer polynomial of the prescribed exact degree.",
+      "scope_and_credit": "Lang states the companion correction in A220671 and gives both its definition and exact degree in A220672.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive row of A220672 evaluates to negative fourteen. Its separately assigned zeroth row has that same constant value by convention.",
+      "clause": "companion-evaluation",
+      "conclusion": "Evaluation of the corrected polynomial at negative one is exactly negative fourteen.",
+      "definitions": "The evaluation occurs at negative one in the square variable, which equals the square of the imaginary unit named by the source.",
+      "dependencies": "Integer polynomial evaluation expresses this real integer input without extending the fraction-field equality to complex rational functions.",
+      "hypotheses": "The evaluated witness has integer coefficients and satisfies the correction identity for the given positive index.",
+      "nonvacuity": "A fixed integer evaluation constrains the specified companion witness beyond the quotient identity and its exact degree.",
+      "quantifiers": "The same corrected witness must take the prescribed value at every positive index, including all indices beyond the listed initial rows.",
+      "scope_and_credit": "A220672 explicitly conjectures the evaluation and credits Melham for the related Fibonacci conjecture. Lang poses the Chebyshev statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer subtraction in the summand reaches negative one at summation index zero, and the normalized denominator vanishes at outer index zero.",
+      "clause": "chebyshev-recurrence-and-initial-rows",
+      "conclusion": "The sum starts at zero with a vanishing term and extends through the outer index. No quotient identity at the excluded zeroth index is needed.",
+      "definitions": "Mathlib’s second-kind Chebyshev family uses the stated two initial values and recurrence, including the index negative one.",
+      "dependencies": "The target uses the Mathlib Chebyshev definition directly. The fixed theorem explicitly uses its negative-one value when treating the initial term.",
+      "hypotheses": "The outer index is positive. The zeroth coefficient row in either OEIS array is a convention outside the quotient formula.",
+      "nonvacuity": "The initial term vanishes while the first positive term is present, so the identity concerns the genuine shifted Chebyshev sequence.",
+      "quantifiers": "The recurrence applies at each nonnegative recurrence index, with the summation index zero used at every positive outer index.",
+      "scope_and_credit": "The normalization is used in Lang’s entries and recorded in the fixed Blueprint. The special zeroth rows originate in the OEIS coefficient arrays.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c76fdf8dcbd91dfcd03cbf07693c9cfa9a2ff23762a235c83f656dff577d47c0",
+  "repository": "lean4human/L4H-20261212-063052-73F0-LangChebyshevAlternatingFifthPowerPolynomials",
+  "reviewer_operation": "site-review-rtxgGSJArh2mjnmnG3Cy_G8JXAbWdDheoe7-TxCdzso",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target retain both polynomial conjectures that Lang explicitly links in the OEIS comments. They preserve the positive index range, the first-kind normalization factors, the alternate signs and fifth powers, both exact integer polynomial degrees, and the companion evaluation at negative one. The initial array row is a separate convention. The defining quotient specializes to the stated Fibonacci cubic via the Chebyshev recurrence and the companion evaluation. The plus-sign denominator printed in the separate Fibonacci comment conflicts with the definition and already fails at the first row. The broader odd-power question cited in the entries falls outside this fifth-power target.",
+  "source_digest": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c",
+  "target_id": "proposition"
+}
