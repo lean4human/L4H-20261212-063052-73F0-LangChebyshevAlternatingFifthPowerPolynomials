@@ -24,6 +24,30 @@
           "value": "确定两个整数系数多项式及其次数，并给出导出斐波那契专门化的定点值。"
         }
       },
+      "review": {
+        "boundary_cases": "The Chebyshev polynomial of index negative one makes the initial summand zero. At index zero the normalized divisor vanishes, and both OEIS arrays assign their zeroth row separately. The first positive index is included and validates the intended boundary.",
+        "correspondence": {
+          "conclusion": "The divisor is nonzero, both specified expressions arise from integer polynomials of exact degree three times the index, and the companion evaluates to negative fourteen at negative one.",
+          "correspondence": "Each witness is composed with the square of the indeterminate and embedded in the fraction field. The embedding and square substitution are injective, so an equality there identifies the prescribed polynomial. Expanding the source correction in the direction from the quotient to the companion reverses its three signs.",
+          "definitions": "The signed even-indexed Chebyshev polynomial determines the normalized divisor. At fifth power the three first-kind Chebyshev factors reduce to one, the quadratic factor shown in the manuscript, and the quartic factor shown there. The sum uses odd-indexed second-kind polynomials divided by the indeterminate before taking fifth powers.",
+          "hypotheses": "The index ranges over all positive integers and the indeterminate belongs to the fraction field of the integer polynomial ring. The fixed normalization uses integer Chebyshev indices and includes the vanishing initial summand.",
+          "reviewer": "site-review-rtxgGSJArh2mjnmnG3Cy_G8JXAbWdDheoe7-TxCdzso",
+          "scope": "The review covers Lang’s linked fifth-power polynomial conjectures. The cubic Fibonacci specialization of the defining expression follows from the evaluation and the recurrence. The separately printed plus-sign Fibonacci denominator gives a different value already at the first positive index and is documented as a source discrepancy.",
+          "source_statement": "Wolfdieter Lang’s defining comment in A220671 poses the integer-polynomial and exact-degree conjecture for the normalized fifth-power quotient. Its companion comment and A220672 give the cubic correction, the same degree for the corrected polynomial, and the prescribed evaluation at the imaginary unit."
+        },
+        "dependencies": "Mathlib supplies the integer polynomial, fraction field, and normalized Chebyshev definitions. The frozen target states the conjecture as a positive proposition. The separately cited Trureturing declaration gives its prior proof.",
+        "domains": "The index is a natural number subject to strict positivity, summation indices are natural numbers cast to integers for the Chebyshev index, and polynomial witnesses have integer coefficients. Quotient identities live in the fraction field.",
+        "evidence": {
+          "audit_sha256": "f61ee0c7f707037235748653a9f782709319dab95160f5f23ecda064ea3ea4ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c76fdf8dcbd91dfcd03cbf07693c9cfa9a2ff23762a235c83f656dff577d47c0"
+        },
+        "nonvacuity": "The hypotheses include the first positive index. The two integer polynomial witnesses must satisfy the identities for an indeterminate, the exact positive degrees, and the prescribed companion evaluation. Nonvanishing ensures the normalization is defined.",
+        "preparer": "site-publication-760d7de7b67c8cfdad79affc225f4cc99aa7e00c",
+        "reviewer": "site-review-rtxgGSJArh2mjnmnG3Cy_G8JXAbWdDheoe7-TxCdzso",
+        "source_sha256": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c",
+        "target_digest": "2d18dd4d7bcf0ba63b224c62956d620f30db8f83bb61df9b6a55aba7c2880bad"
+      },
       "source": {
         "authors": [
           "Wolfdieter Lang"
@@ -34,7 +58,7 @@
         "revision": "760d7de7b67c8cfdad79affc225f4cc99aa7e00c",
         "sha256": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d18dd4d7bcf0ba63b224c62956d620f30db8f83bb61df9b6a55aba7c2880bad"
     }
   }
