@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work in the fraction field of $\\mathbb Z[x]$, with $x$ an indeterminate. For a positive integer $n$, use the signed Chebyshev endpoint and alternating fifth-power quotient below.\n\n$$\n\\begin{aligned}\nz_n(x)&=(-1)^n S_{2n}(x), & p_n(x)&=\\frac{1-z_n(x)}{x^2},\\\\\nR_n(x)&=\\frac{(x^2-3)(x^4-5x^2+5)}{p_n(x)^2}\n\\sum_{k=0}^n (-1)^k\\left(\\frac{S_{2k-1}(x)}{x}\\right)^5 .\n\\end{aligned}\n$$",
+      "id": "normalization-and-domain",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    let toFraction : ℤ[X] →+* FractionRing ℤ[X] := algebraMap ℤ[X] (FractionRing ℤ[X])\n    let x := toFraction X\n    let z := (-1) ^ n * toFraction (Chebyshev.S ℤ (2 * (n : ℤ)))\n    let p := (1 - z) / x ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the fraction field of $\\mathbb Z[x]$, with $x$ an indeterminate. For a positive integer $n$, use the signed Chebyshev endpoint and alternating fifth-power quotient below.\n\n$$\n\\begin{aligned}\nz_n(x)&=(-1)^n S_{2n}(x), & p_n(x)&=\\frac{1-z_n(x)}{x^2},\\\\\nR_n(x)&=\\frac{(x^2-3)(x^4-5x^2+5)}{p_n(x)^2}\n\\sum_{k=0}^n (-1)^k\\left(\\frac{S_{2k-1}(x)}{x}\\right)^5 .\n\\end{aligned}\n$$",
+      "id": "alternating-fifth-power-quotient",
+      "lean_fragment": "    let f := (x ^ 2 - 3) * (x ^ 4 - 5 * x ^ 2 + 5)\n    let total := ∑ k ∈ range (n + 1),\n      (-1) ^ k * (toFraction (Chebyshev.S ℤ (2 * (k : ℤ) - 1)) / x) ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$, is $p_n(x)\\ne 0$, and do there exist $H,h\\in\\mathbb Z[y]$, both of degree exactly $3n$, such that $h(-1)=-14$ and the following identities hold under $y=x^2$?",
+      "id": "divisor-nonzero",
+      "lean_fragment": "      (-1) ^ k * (toFraction (Chebyshev.S ℤ (2 * (k : ℤ) - 1)) / x) ^ 5\n    p ≠ 0 ∧ ∃ H h : ℤ[X],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$, is $p_n(x)\\ne 0$, and do there exist $H,h\\in\\mathbb Z[y]$, both of degree exactly $3n$, such that $h(-1)=-14$ and the following identities hold under $y=x^2$?\n\n$$\n\\begin{aligned}\nH(x^2)&=R_n(x),\\\\\nh(x^2)&=R_n(x)+3z_n(x)-8z_n(x)^2-4z_n(x)^3 .\n\\end{aligned}\n$$",
+      "id": "integer-polynomial-H",
+      "lean_fragment": "    p ≠ 0 ∧ ∃ H h : ℤ[X],\n      H.natDegree = 3 * n ∧ h.natDegree = 3 * n ∧ h.eval (-1) = -14 ∧\n      toFraction (H.comp (X ^ 2)) = f * total / p ^ 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$, is $p_n(x)\\ne 0$, and do there exist $H,h\\in\\mathbb Z[y]$, both of degree exactly $3n$, such that $h(-1)=-14$ and the following identities hold under $y=x^2$?\n\n$$\n\\begin{aligned}\nH(x^2)&=R_n(x),\\\\\nh(x^2)&=R_n(x)+3z_n(x)-8z_n(x)^2-4z_n(x)^3 .\n\\end{aligned}\n$$",
+      "id": "integer-polynomial-h",
+      "lean_fragment": "    p ≠ 0 ∧ ∃ H h : ℤ[X],\n      H.natDegree = 3 * n ∧ h.natDegree = 3 * n ∧ h.eval (-1) = -14 ∧\n      toFraction (H.comp (X ^ 2)) = f * total / p ^ 2 ∧\n      toFraction (h.comp (X ^ 2)) = f * total / p ^ 2 + 3 * z - 8 * z ^ 2 - 4 * z ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 1$, is $p_n(x)\\ne 0$, and do there exist $H,h\\in\\mathbb Z[y]$, both of degree exactly $3n$, such that $h(-1)=-14$ and the following identities hold under $y=x^2$?",
+      "id": "companion-evaluation",
+      "lean_fragment": "    p ≠ 0 ∧ ∃ H h : ℤ[X],\n      H.natDegree = 3 * n ∧ h.natDegree = 3 * n ∧ h.eval (-1) = -14 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Chebyshev polynomials of the second kind in this normalization satisfy $S_{-1}=0$, $S_0=1$, and $S_{j+1}(x)=xS_j(x)-S_{j-1}(x)$ for $j\\ge 0$.\n\nThe $k=0$ summand is zero. The coefficient arrays assign their row at $n=0$ separately.",
+      "id": "chebyshev-recurrence-and-initial-rows",
+      "lean_fragment": "    let z := (-1) ^ n * toFraction (Chebyshev.S ℤ (2 * (n : ℤ)))\n    let p := (1 - z) / x ^ 2\n    let f := (x ^ 2 - 3) * (x ^ 4 - 5 * x ^ 2 + 5)\n    let total := ∑ k ∈ range (n + 1),\n      (-1) ^ k * (toFraction (Chebyshev.S ℤ (2 * (k : ℤ) - 1)) / x) ^ 5\n    p ≠ 0 ∧ ∃ H h : ℤ[X],",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-760d7de7b67c8cfdad79affc225f4cc99aa7e00c",
+  "reading": {
+    "en": {
+      "contribution": "The target records both integer polynomial witnesses, their exact degrees, the nonvanishing of the normalized divisor, and the fixed value of the companion polynomial at negative one.",
+      "credit": "Wolfdieter Lang posed the two linked polynomial conjectures in the cited OEIS entries. The entries credit Melham for the Fibonacci question. Trureturing supplied the later formal proof of the joint polynomial statement.",
+      "motivation": "Lang asks whether an alternating sum of fifth powers of odd-indexed Chebyshev polynomials, after normalization by a squared divisor, yields an integer polynomial in the square of the variable. Evaluation at the imaginary unit connects the companion polynomial to Melham’s Fibonacci question.",
+      "statement": "Work in the fraction field of $\\mathbb Z[x]$, with $x$ an indeterminate. For a positive integer $n$, use the signed Chebyshev endpoint and alternating fifth-power quotient below.\n\n$$\n\\begin{aligned}\nz_n(x)&=(-1)^n S_{2n}(x), & p_n(x)&=\\frac{1-z_n(x)}{x^2},\\\\\nR_n(x)&=\\frac{(x^2-3)(x^4-5x^2+5)}{p_n(x)^2}\n\\sum_{k=0}^n (-1)^k\\left(\\frac{S_{2k-1}(x)}{x}\\right)^5 .\n\\end{aligned}\n$$\n\nFor every $n\\ge 1$, is $p_n(x)\\ne 0$, and do there exist $H,h\\in\\mathbb Z[y]$, both of degree exactly $3n$, such that $h(-1)=-14$ and the following identities hold under $y=x^2$?\n\n$$\n\\begin{aligned}\nH(x^2)&=R_n(x),\\\\\nh(x^2)&=R_n(x)+3z_n(x)-8z_n(x)^2-4z_n(x)^3 .\n\\end{aligned}\n$$",
+      "title": "Lang’s conjectures on alternating fifth powers of Chebyshev polynomials"
+    },
+    "zh": {
+      "contribution": "目标要求给出两个关于变量平方的整系数多项式，核对它们的精确次数和归一化分母的非零性，并确定配套多项式在负一处的值。",
+      "credit": "沃尔夫迪特尔·兰格在所引整数数列在线百科全书条目中提出两项相互关联的多项式猜想。条目将原斐波那契问题归于梅尔汉姆。Trureturing 后来给出了联合多项式命题的形式化证明。",
+      "motivation": "兰格考察奇指标第二类切比雪夫多项式的五次幂交错和在除以归一化因子的平方后，能否得到关于变量平方的整系数多项式。配套多项式在虚数单位对应点的取值联系到梅尔汉姆的斐波那契问题。",
+      "statement": "在 $\\mathbb Z[x]$ 的分式域中取不定元 $x$。对正整数 $n$，定义带符号的切比雪夫端点和五次幂交错和的商。\n\n$$\n\\begin{aligned}\nz_n(x)&=(-1)^n S_{2n}(x), & p_n(x)&=\\frac{1-z_n(x)}{x^2},\\\\\nR_n(x)&=\\frac{(x^2-3)(x^4-5x^2+5)}{p_n(x)^2}\n\\sum_{k=0}^n (-1)^k\\left(\\frac{S_{2k-1}(x)}{x}\\right)^5 .\n\\end{aligned}\n$$\n\n对每个 $n\\ge 1$，是否都有 $p_n(x)\\ne 0$，并且存在 $H,h\\in\\mathbb Z[y]$，两者次数都恰为 $3n$，满足 $h(-1)=-14$，且在代入 $y=x^2$ 后满足以下恒等式？\n\n$$\n\\begin{aligned}\nH(x^2)&=R_n(x),\\\\\nh(x^2)&=R_n(x)+3z_n(x)-8z_n(x)^2-4z_n(x)^3 .\n\\end{aligned}\n$$",
+      "title": "兰格关于切比雪夫多项式五次幂交错和的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-063052-73F0-LangChebyshevAlternatingFifthPowerPolynomials",
+  "review_scope": {
+    "boundary_cases": "The Chebyshev polynomial of index negative one makes the initial summand zero. At index zero the normalized divisor vanishes, and both OEIS arrays assign their zeroth row separately. The first positive index is included and validates the intended boundary.",
+    "correspondence": {
+      "conclusion": "The divisor is nonzero, both specified expressions arise from integer polynomials of exact degree three times the index, and the companion evaluates to negative fourteen at negative one.",
+      "correspondence": "Each witness is composed with the square of the indeterminate and embedded in the fraction field. The embedding and square substitution are injective, so an equality there identifies the prescribed polynomial. Expanding the source correction in the direction from the quotient to the companion reverses its three signs.",
+      "definitions": "The signed even-indexed Chebyshev polynomial determines the normalized divisor. At fifth power the three first-kind Chebyshev factors reduce to one, the quadratic factor shown in the manuscript, and the quartic factor shown there. The sum uses odd-indexed second-kind polynomials divided by the indeterminate before taking fifth powers.",
+      "hypotheses": "The index ranges over all positive integers and the indeterminate belongs to the fraction field of the integer polynomial ring. The fixed normalization uses integer Chebyshev indices and includes the vanishing initial summand.",
+      "reviewer": "site-review-rtxgGSJArh2mjnmnG3Cy_G8JXAbWdDheoe7-TxCdzso",
+      "scope": "The review covers Lang’s linked fifth-power polynomial conjectures. The cubic Fibonacci specialization of the defining expression follows from the evaluation and the recurrence. The separately printed plus-sign Fibonacci denominator gives a different value already at the first positive index and is documented as a source discrepancy.",
+      "source_statement": "Wolfdieter Lang’s defining comment in A220671 poses the integer-polynomial and exact-degree conjecture for the normalized fifth-power quotient. Its companion comment and A220672 give the cubic correction, the same degree for the corrected polynomial, and the prescribed evaluation at the imaginary unit."
+    },
+    "dependencies": "Mathlib supplies the integer polynomial, fraction field, and normalized Chebyshev definitions. The frozen target states the conjecture as a positive proposition. The separately cited Trureturing declaration gives its prior proof.",
+    "domains": "The index is a natural number subject to strict positivity, summation indices are natural numbers cast to integers for the Chebyshev index, and polynomial witnesses have integer coefficients. Quotient identities live in the fraction field.",
+    "nonvacuity": "The hypotheses include the first positive index. The two integer polynomial witnesses must satisfy the identities for an indeterminate, the exact positive degrees, and the prescribed companion evaluation. Nonvanishing ensures the normalization is defined.",
+    "preparer": "site-publication-760d7de7b67c8cfdad79affc225f4cc99aa7e00c",
+    "reviewer": "site-review-rtxgGSJArh2mjnmnG3Cy_G8JXAbWdDheoe7-TxCdzso",
+    "source_sha256": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c",
+    "target_digest": "2d18dd4d7bcf0ba63b224c62956d620f30db8f83bb61df9b6a55aba7c2880bad"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Wolfdieter Lang"
+    ],
+    "locator": "A220671, the defining fifth-power comment and the comment pointing to the companion array. A220672, the defining and evaluation comments and the closing conjecture in the formula field.",
+    "path": "README.md",
+    "prior_credit": "Wolfdieter Lang posed the polynomial conjectures and linked the evaluation to the original Fibonacci conjecture of Melham. Trureturing proved the joint polynomial statement at the fixed declaration cited below.",
+    "revision": "760d7de7b67c8cfdad79affc225f4cc99aa7e00c",
+    "sha256": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c"
+  },
+  "source_digest": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c",
+  "sources": {
+    "README.md": {
+      "sha256": "eb565116d2a9ae3d8a50d039e9311c3a1e4a98f46515b0e73fa42066d4ce473c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset Polynomial\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    let toFraction : ℤ[X] →+* FractionRing ℤ[X] := algebraMap ℤ[X] (FractionRing ℤ[X])\n    let x := toFraction X\n    let z := (-1) ^ n * toFraction (Chebyshev.S ℤ (2 * (n : ℤ)))\n    let p := (1 - z) / x ^ 2\n    let f := (x ^ 2 - 3) * (x ^ 4 - 5 * x ^ 2 + 5)\n    let total := ∑ k ∈ range (n + 1),\n      (-1) ^ k * (toFraction (Chebyshev.S ℤ (2 * (k : ℤ) - 1)) / x) ^ 5\n    p ≠ 0 ∧ ∃ H h : ℤ[X],\n      H.natDegree = 3 * n ∧ h.natDegree = 3 * n ∧ h.eval (-1) = -14 ∧\n      toFraction (H.comp (X ^ 2)) = f * total / p ^ 2 ∧\n      toFraction (h.comp (X ^ 2)) = f * total / p ^ 2 + 3 * z - 8 * z ^ 2 - 4 * z ^ 3\n",
+    "state": "preparing",
+    "target_digest": "2d18dd4d7bcf0ba63b224c62956d620f30db8f83bb61df9b6a55aba7c2880bad"
+  },
+  "target_id": "proposition"
+}
